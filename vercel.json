@@ -26,6 +26,10 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    { "source": "/api/meta-config", "destination": "/api/meta-config.js" },
+    { "source": "/api/sandbox", "destination": "/api/sandbox.js" }
+  ],
   "builds": [
     {
       "src": "api/meta-config.js",
