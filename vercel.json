@@ -32,11 +32,20 @@
       "use": "@vercel/node"
     },
     {
+      "src": "api/sandbox.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "model.js"
+        ]
+      }
+    },
+    {
       "src": "index.html",
       "use": "@vercel/static"
     },
     {
-      "src": "app.js",
+      "src": "quiz.html",
       "use": "@vercel/static"
     },
     {
@@ -44,14 +53,56 @@
       "use": "@vercel/static"
     },
     {
+      "src": "quiz.css",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "model.js",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "quiz.js",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "app.js",
+      "use": "@vercel/static"
+    },
+    {
       "src": "pawwer-mark.png",
       "use": "@vercel/static"
     },
     {
-      "src": "assets/pawwer-freelancer-post-es.jpg",
+      "src": "assets/*",
       "use": "@vercel/static"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
     },
-    { "src": "assets/foto-*.jpg", "use": "@vercel/static" },
-    { "src": "assets/*.png", "use": "@vercel/static" }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
   ]
 }

@@ -1,161 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="es-MX">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f7f8">
-  <meta name="description" content="Put 25 years of marketing agency experience in your hands. Plan campaigns, create content, organize leads, and keep your next step clear with PAWWER.">
-  <meta property="og:title" content="PAWWER — Your marketing agency, in your hands">
-  <meta property="og:description" content="Plan your marketing, create content, manage campaigns, and follow up with every lead in one workspace.">
-  <meta property="og:type" content="website">
-  <title>PAWWER — Your marketing agency, in your hands</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="icon" type="image/png" href="/pawwer-mark.png">
-  <script defer src="/app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="referrer" content="no-referrer">
+<title>Marketing, atención y ventas con IA | PAWWER</title>
+<meta name="description" content="Descubre dónde se detienen las conversaciones de tu negocio y qué puedes hacer con PAWWER en los próximos 30 días.">
+<link rel="icon" href="/pawwer-mark.png">
+<link rel="preload" as="font" href="/assets/BricolageGrotesque.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+
+<script defer src="/model.js"></script>
+<script defer src="/app.js"></script>
+
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="PAWWER home">
-      <img class="brand-mark" src="/pawwer-mark.png" alt="" aria-hidden="true">
-      <span>pawwer</span>
-    </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#how">The method</a>
-      <a href="#inside">Content & campaigns</a>
-      <a href="#questions">Questions</a>
-    </nav>
-    <div class="header-actions">
-      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">ES</button>
-      <a class="login-link" href="https://crm.pawwerapp.com">Log in</a>
-      <a class="button button-small button-dark js-trial" href="https://crm.pawwerapp.com/?plan=starter">Start your free trial</a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <div class="status-note"><span class="status-dot"></span> 25 years of agency experience, in your hands.</div>
-        <h1>Your marketing,<br><em>in your hands.</em></h1>
-        <p class="hero-intro">Plan your marketing, create content, manage campaigns, and keep every lead moving—with one practical method built from 25 years of agency experience.</p>
-        <div class="hero-actions">
-          <a class="button button-primary js-trial" href="https://crm.pawwerapp.com/?plan=starter">Start your 3-day free trial <span aria-hidden="true">↗</span></a>
-          <button class="text-button js-open-demo" type="button"><span class="play-icon">▶</span> See how PAWWER works</button>
-        </div>
-        <p class="trial-note">Three days to try the real workspace. No long setup.</p>
-      </div>
-      <div class="hero-art" aria-label="A preview of the PAWWER lead workspace">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="hero-spark spark-one">✳</div><div class="hero-spark spark-two">✳</div>
-        <div class="workspace-card">
-          <div class="workspace-top"><div class="window-controls"><i></i><i></i><i></i></div><span data-i18n="PAWWER workspace">PAWWER workspace</span><div class="avatar-stack"><b>M</b><b>J</b></div></div>
-          <div class="workspace-body">
-            <aside class="workspace-rail"><span class="rail-logo">p</span><span class="rail-icon active">▦</span><span class="rail-icon">♧</span><span class="rail-icon">◷</span><span class="rail-icon">✧</span></aside>
-            <div class="workspace-main">
-              <div class="dash-heading"><div><span data-i18n="MONDAY, OCTOBER 5">MONDAY, OCTOBER 5</span><h3 data-i18n="Your leads">Your leads</h3></div><button class="add-button" aria-hidden="true" data-i18n="+ Add lead">+ Add lead</button></div>
-              <div class="dash-stats"><div><small data-i18n="Needs a next step">Needs a next step</small><strong>04 <i data-i18n="+2 today">+2 today</i></strong></div><div><small data-i18n="Follow-ups due">Follow-ups due</small><strong>02 <i class="warm" data-i18n="Today">Today</i></strong></div></div>
-              <div class="lead-row"><div class="lead-avatar orange">ML</div><div class="lead-details"><strong>Maya Lopez</strong><span>Website inquiry · 12 min ago</span></div><span class="lead-status status-new" data-i18n="New lead">New lead</span><span class="row-chevron">›</span></div>
-              <div class="lead-row"><div class="lead-avatar blue">JR</div><div class="lead-details"><strong>Jordan Reyes</strong><span>Instagram · Yesterday</span></div><span class="lead-status status-follow" data-i18n="Follow up">Follow up</span><span class="row-chevron">›</span></div>
-              <div class="lead-row"><div class="lead-avatar green">AC</div><div class="lead-details"><strong>Alex Chen</strong><span>Referral · Yesterday</span></div><span class="lead-status status-ready" data-i18n="Meeting set">Meeting set</span><span class="row-chevron">›</span></div>
-              <div class="agent-note"><span class="agent-star">✳</span><div><strong data-i18n="A helpful next step">A helpful next step</strong><p data-i18n="Maya asked about pricing. Reply today while the conversation is fresh.">Maya asked about pricing. Reply today while the conversation is fresh.</p></div><button aria-hidden="true" data-i18n="Review">Review</button></div>
-            </div>
-          </div>
-        </div>
-        <div class="floating-badge"><span class="checkmark">✓</span><span><b>Nothing slips through</b><small>Every lead has a clear next move</small></span></div>
-        <div class="hero-caption">A calmer way to move a lead forward.</div>
-      </div>
-    </section>
-
-    <section class="signal-strip" aria-label="The PAWWER marketing method"><div class="wrap signal-inner"><span>Plan the strategy</span><b>→</b><span>Create the content</span><b>→</b><span>Manage campaigns</span><b>→</b><span>Follow up with leads</span></div></section>
-
-    <section class="proof-strip" aria-label="One workflow for your marketing"><div class="wrap proof-strip-inner"><span><i>✳</i> Strategy shaped by 25 years in marketing</span><span><i>▧</i> Content for the channels you use</span><span><i>◎</i> Leads with a clear next step</span><a href="#inside">See PAWWER in action <b>↗</b></a></div></section>
-
-    <section class="campaign-gallery wrap" aria-label="PAWWER campaign creative">
-      <div class="gallery-heading"><div><p class="eyebrow">A marketing team, in your corner</p><h2>Big ideas.<br><em>Ready for the real world.</em></h2></div><p>Campaign thinking, people-first creative, and a clear next step—working together.</p></div>
-      <div class="gallery-grid">
-        <article class="gallery-feature"><img src="/assets/foto-01-vendedor-abrumado.jpg" alt="Business owner managing a busy day and customer inquiries"><div class="gallery-overlay"><span>CAMPAIGN CONCEPT · 01</span><h3>Make room for<br>the next customer.</h3><a href="#inside">See how content gets made <b>↗</b></a></div></article>
-        <article class="gallery-tile gallery-tile-coral"><img src="/assets/foto-07-equipo-celebra.jpg" alt="Small business team celebrating a win together"><div><span>THE TEAM BEHIND THE BRAND</span><h3>Marketing that moves<br>with your people.</h3></div></article>
-        <article class="gallery-tile gallery-tile-green"><img src="/assets/foto-05-respuesta-inmediata.jpg" alt="Business owner responding to a customer from his phone"><div><span>FROM IDEA TO INQUIRY</span><h3>And a better next step.</h3></div></article>
-      </div>
-      <div class="gallery-foot"><span><i></i> PAWWER campaign concepts</span><a href="#inside">Explore the workflow <b>↗</b></a></div>
-    </section>
-
-    <section id="how" class="section how-section wrap">
-      <div class="section-heading"><p class="eyebrow">A method for the whole marketing cycle</p><h2>Go from a good idea<br>to a real follow-up.</h2><p>Put strategy, content, campaigns, and customer conversations in a rhythm your team can actually keep.</p></div>
-      <div class="steps-grid">
-        <article class="step-card step-capture"><div class="step-top"><span class="step-number">01</span><span class="step-glyph">⌖</span></div><h3>Choose a clear goal</h3><p>Start with who you want to reach and what you want your marketing to help them do.</p><div class="source-pills"><span>Audience</span><span>Offer</span><span>Goal</span></div></article>
-        <article class="step-card step-organize"><div class="step-top"><span class="step-number">02</span><span class="step-glyph">✳</span></div><h3>Plan and create content</h3><p>Turn the strategy into useful campaign ideas and content your team can review and schedule.</p><div class="mini-timeline"><i></i><span>Campaign brief</span><b>Ready</b></div><div class="mini-timeline"><i></i><span>Content drafts</span><b>Review</b></div></article>
-        <article class="step-card step-follow"><div class="step-top"><span class="step-number">03</span><span class="step-glyph">↗</span></div><h3>Connect it to follow-up</h3><p>Keep campaign leads, conversation context, and the next customer action close together.</p><div class="draft-preview"><span>FOLLOW-UP DRAFT</span><p>“Hi Maya, thanks for reaching out. Here’s the next step…”</p><small><i></i> Ready for your review</small></div></article>
-      </div>
-      <div class="how-footer"><span class="footer-check">✓</span><p><strong>One connected method:</strong> marketing work that carries from the first idea to the customer follow-up.</p><a href="#inside" class="subtle-link">Explore the content studio <span>↗</span></a></div>
-    </section>
-
-    <section id="demo" class="demo-section">
-      <div class="wrap demo-layout">
-        <div class="demo-copy"><p class="eyebrow eyebrow-light">See a lead move</p><h2>One inquiry.<br>A better follow-up.</h2><p>Explore a sample lead and see how PAWWER turns scattered details into a next step your team can act on.</p><button class="button button-white js-open-demo" type="button">Walk through the demo <span>↗</span></button><span class="demo-disclaimer">Sample data. No account needed.</span></div>
-        <div class="demo-board">
-          <div class="demo-board-top"><div><span class="demo-kicker">INTERACTIVE PREVIEW</span><h3>Maya’s inquiry</h3></div><span class="demo-live"><i></i> Sample lead</span></div>
-          <div class="demo-progress"><span class="progress-line"><i id="progressFill"></i></span><span id="stepLabel">Step 1 of 3</span></div>
-          <div class="demo-content" id="demoContent">
-            <div class="demo-lead-card"><div class="demo-person"><span class="demo-person-avatar">ML</span><div><strong>Maya Lopez</strong><small>Interested in a consultation</small></div></div><span class="demo-new-tag">NEW</span><div class="demo-source-line"><span>◉ Website form</span><span>Just now</span></div></div>
-            <div class="demo-insight"><span class="insight-icon">✳</span><p id="demoInsight">A new inquiry just came in. PAWWER gives it a place to go.</p></div>
-          </div>
-          <div class="demo-board-bottom"><span id="demoHint">Start with the new inquiry</span><button id="demoNext" class="demo-next" type="button">Organize this lead <span>→</span></button></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="inside" class="section agency-section wrap">
-      <div class="agency-intro"><div><p class="eyebrow">One idea, ready for more than one channel</p><h2>Make the content.<br>Keep the whole picture.</h2><p>From the first campaign concept to the lead who responds, PAWWER helps your team move the work forward in one connected rhythm.</p></div><a href="https://crm.pawwerapp.com/?plan=starter" class="subtle-link js-trial">Explore PAWWER for yourself <span>↗</span></a></div>
-      <div class="showcase-shell">
-        <div class="showcase-tabs" role="tablist" aria-label="PAWWER product views"><button class="showcase-tab active" type="button" role="tab" aria-selected="true" data-showcase="content"><span>01</span> Create content</button><button class="showcase-tab" type="button" role="tab" aria-selected="false" data-showcase="journey"><span>02</span> Follow the lead</button><small>THE PAWWER WORKFLOW</small></div>
-        <article class="showcase-panel active" data-panel="content" role="tabpanel">
-          <div class="showcase-story"><p class="showcase-kicker"><i></i> A real PAWWER content concept</p><h3>Give every post a purpose.</h3><p>Start with a clear audience and a useful idea. Prepare the creative and caption, then review it before it goes out.</p><div class="showcase-meta"><span>Campaign</span><b>Freelancers · Finding the next client</b></div><div class="showcase-meta"><span>Channels</span><b class="channel-badges"><i>◎ Instagram</i><i>f Facebook</i></b></div><div class="showcase-steps"><span class="is-done">Brief</span><b></b><span class="is-done">Create</span><b></b><span class="is-current">Review</span><b></b><span>Schedule</span></div></div>
-          <div class="showcase-creative"><div class="creative-label"><span><b>PAWWER ORIGINAL</b><small>Social post · 1:1</small></span><span class="creative-lang" id="creativeLang">ES artwork</span></div><img src="/assets/pawwer-freelancer-post-es.jpg" alt="Original PAWWER campaign creative for freelancers, in Spanish"><div class="creative-caption"><div><span class="caption-avatar">p</span><b>pawwer</b><small>Instagram</small></div><p id="creativeCopy">Finding your next client shouldn’t take your entire afternoon. When you work for yourself, making content can eat into the time you need for clients.</p><span class="caption-hashtags">#PAWWER #Freelancers #SmallBusiness</span></div><div class="creative-approval"><span><i></i> Draft · ready for your review</span><button type="button" class="caption-toggle" data-caption-lang="en" aria-label="Show caption in English">EN</button><button type="button" class="caption-toggle active" data-caption-lang="es" aria-label="Mostrar el texto en español">ES</button></div></div>
-          <aside class="showcase-side-note"><span class="note-star">✳</span><b>Created for the person behind the business.</b><p>A real sample from PAWWER’s content studio, paired with a review-first workflow.</p><a href="https://crm.pawwerapp.com/?plan=starter" class="js-trial">Make your first draft <span>↗</span></a></aside>
-        </article>
-        <article class="showcase-panel journey-panel" data-panel="journey" role="tabpanel" hidden>
-          <div class="showcase-story"><p class="showcase-kicker"><i></i> The work doesn’t stop at the post</p><h3>Bring the conversation home.</h3><p>When a campaign earns a reply, keep the source, the context, and the follow-up visible to the team.</p><div class="journey-flow"><span>Campaign</span><b>→</b><span>New lead</span><b>→</b><span>Next step</span></div><div class="followup-note"><i>✳</i><span><b>Next step to review</b><small>Reply with available consultation times.</small></span></div><a class="button button-primary js-trial" href="https://crm.pawwerapp.com/?plan=starter">See it in your workspace <span>↗</span></a></div>
-          <div class="journey-visual"><div class="journey-window"><div class="journey-window-top"><span><i></i><i></i><i></i></span><b>PAWWER · LEADS</b><small>Sample workspace</small></div><div class="journey-content"><div class="journey-heading"><span>YOUR PIPELINE</span><b>+ New lead</b></div><div class="journey-stats"><div><small>Needs a next step</small><b>04 <i>+2 today</i></b></div><div><small>Follow-ups due</small><b>02 <i>Today</i></b></div></div><div class="journey-lead journey-highlight"><span class="journey-avatar orange">ML</span><span><b>Maya Lopez</b><small>Website inquiry · 12 min ago</small></span><em>New</em><i>›</i></div><div class="journey-lead"><span class="journey-avatar blue">JR</span><span><b>Jordan Reyes</b><small>Instagram · Yesterday</small></span><em class="follow-tag">Follow up</em><i>›</i></div><div class="journey-lead"><span class="journey-avatar green">AC</span><span><b>Alex Chen</b><small>Referral · Yesterday</small></span><em class="meeting-tag">Meeting set</em><i>›</i></div><div class="journey-agent"><i>✳</i><span><b>A helpful next step</b><small>Maya asked about pricing. Reply while the conversation is fresh.</small></span><button>Review</button></div></div></div><div class="journey-float"><span>✓</span><b>Campaign context stays with the lead.</b></div></div>
-          <aside class="showcase-side-note"><span class="note-star">◎</span><b>Every inquiry gets somewhere to go.</b><p>Sample CRM data illustrates the flow. Your actual workspace starts with your business.</p><a href="https://crm.pawwerapp.com/?plan=starter" class="js-trial">Start your free trial <span>↗</span></a></aside>
-        </article>
-      </div>
-    </section>
-
-    <section class="partner-section" id="pawrtner">
-      <div class="wrap partner-layout">
-        <div class="partner-copy"><p class="eyebrow">MEET THE PAWRTNER™ SERIES</p><h2>Choose your<br><em>PAWrtner in crime.</em></h2><p>Every great marketing team needs a sidekick. Pick the one who feels like your kind of help—then put PAWWER to work.</p><div class="partner-picker" role="group" aria-label="Choose your PAWrtner">
-          <button class="partner-choice active" data-partner="wolf" type="button" aria-pressed="true"><img src="/assets/executive-wolf.png" alt=""><span>Strategy</span></button>
-          <button class="partner-choice" data-partner="rabbit" type="button" aria-pressed="false"><img src="/assets/realtor-rabbit.png" alt=""><span>Sales</span></button>
-          <button class="partner-choice" data-partner="zebra" type="button" aria-pressed="false"><img src="/assets/zebra-strategist.png" alt=""><span>Big ideas</span></button>
-        </div><small class="partner-trademark">PAWRTNER™ · Your marketing sidekick</small></div>
-        <div class="partner-stage"><div class="partner-orbit partner-orbit-a"></div><div class="partner-orbit partner-orbit-b"></div><img id="partnerMascot" src="/assets/executive-wolf.png" alt="PAWrtner mascot, the strategy sidekick"><div class="partner-note"><span>✳</span><div><b id="partnerName">The Strategist</b><small id="partnerTagline">Big-picture thinking, paws on the ground.</small></div></div><span class="partner-sticker">PAWRTNER™<br><small>ON YOUR TEAM</small></span></div>
-      </div>
-    </section>
-
-    <section class="value-section"><div class="wrap value-layout"><div class="value-mark value-years">25</div><div><p class="eyebrow eyebrow-light">25 years of agency experience</p><h2>Marketing methodology, in the palm of your hand.</h2><p>PAWWER turns hard-won agency experience into a practical way to plan, create, manage campaigns, and follow up—so your business can move with more clarity.</p><a class="button button-primary js-trial" href="https://crm.pawwerapp.com/?plan=starter">Start your 3-day free trial <span>↗</span></a></div><div class="value-note"><span>ONE CONNECTED RHYTHM</span><ol><li><i>1</i> Set the goal</li><li><i>2</i> Create the content</li><li><i>3</i> Follow up and learn</li></ol></div></div></section>
-
-    <section id="questions" class="section faq-section wrap"><div class="faq-title"><p class="eyebrow">Good to know</p><h2>Questions before you start?</h2><p>Try the workflow first, then decide if PAWWER fits your team.</p></div><div class="faq-list">
-      <details><summary>Can I plan and create content in PAWWER?<span>+</span></summary><p>Yes. Use the content calendar to plan posts and prepare drafts for review. AI-assisted content planning is included in Scale and Enterprise. Publishing requires supported social channels to be connected.</p></details>
-      <details><summary>Is PAWWER more than a CRM?<span>+</span></summary><p>Yes. It brings a practical marketing method, content planning, campaign work, lead organization, and follow-up together, so your team can carry the work from an idea to a customer conversation.</p></details>
-      <details><summary>What happens in the free trial?<span>+</span></summary><p>You get three days to explore a real PAWWER workspace and see how its marketing and follow-up tools fit your team. The current signup flow may ask you to choose a plan and add a payment method before the trial starts.</p></details>
-      <details><summary>Do I need to connect every channel first?<span>+</span></summary><p>No. You can plan and create drafts first, then connect supported channels when you are ready to schedule or publish.</p></details>
-      <details><summary>Does the AI send messages automatically?<span>+</span></summary><p>PAWWER can help prepare a follow-up. You review the draft and approve it before sending.</p></details>
-      <details><summary>Can I see the product before signing up?<span>+</span></summary><p>Yes. The interactive preview above uses sample data and does not require an account.</p></details>
-    </div></section>
-
-    <section class="final-cta"><div class="wrap final-cta-inner"><div><p class="eyebrow eyebrow-light">Your marketing, with a method behind it</p><h2>Put 25 years of agency experience<br>to work for your business.</h2></div><div class="final-action"><a class="button button-white js-trial" href="https://crm.pawwerapp.com/?plan=starter">Start your 3-day free trial <span>↗</span></a><small>Sign up opens in PAWWER.</small></div><div class="cta-star">✳</div></div></section>
-  </main>
-
-  <footer class="site-footer"><div class="wrap footer-top"><a class="brand brand-footer" href="#top"><img class="brand-mark" src="/pawwer-mark.png" alt="" aria-hidden="true"><span>pawwer</span></a><p>Good follow-up starts with a clear next step.</p><div class="footer-links"><a href="https://www.pawwerapp.com/terminos">Terms</a><a href="https://www.pawwerapp.com/privacidad">Privacy</a><a href="https://crm.pawwerapp.com">Log in</a></div></div><div class="wrap footer-bottom"><span>© <span id="year"></span> PAWWER</span><span>Built for the people behind the business.</span></div></footer>
-
-  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie preferences" hidden><div><strong>Choose how PAWWER measures visits</strong><p>We use optional advertising cookies to understand which campaigns bring people here. You can change your choice at any time.</p></div><div class="cookie-actions"><button id="rejectCookies" class="cookie-reject">Necessary only</button><button id="acceptCookies" class="button button-primary button-cookie">Allow advertising cookies</button></div></div>
-
-  <dialog class="demo-dialog" id="demoDialog" aria-labelledby="dialogTitle"><div class="dialog-shell"><button class="dialog-close" id="dialogClose" aria-label="Close demo">×</button><div class="dialog-heading"><span class="demo-kicker">PAWWER IN ACTION</span><h2 id="dialogTitle">One lead. One clear next step.</h2><p>Move Maya's sample inquiry through a real follow-up flow.</p></div><div class="dialog-stepper"><span class="dialog-step active" data-step-dot="0"><i>1</i>New lead</span><b></b><span class="dialog-step" data-step-dot="1"><i>2</i>Organized</span><b></b><span class="dialog-step" data-step-dot="2"><i>3</i>Follow-up</span></div><div class="dialog-demo-panel" id="dialogPanel"></div><div class="dialog-footer"><span id="dialogStatus">Sample data · Nothing is sent</span><button class="button button-primary" id="dialogNext">Organize the lead <span>→</span></button></div></div></dialog>
-</body>
-</html>
-
-
+<body class="home">
+<a class="skip" href="#top" data-en="Skip to content">Ir al contenido</a>
+<header><div class="wrap bar">
+<a href="/" class="brand" data-route="/" aria-label="PAWWER"><img src="/assets/pawwer-marca-blanca.png" width="150" height="32" alt="PAWWER"></a>
+<nav id="links">
+<a href="#how" data-en="How it works">Cómo funciona</a>
+<a href="#inside" data-en="Content &amp; campaigns">Contenido y campañas</a>
+<a href="#plans" data-en="Plans">Planes</a>
+<a href="#questions" data-en="FAQ">Preguntas</a>
+</nav>
+<div class="actions"><button type="button" id="lang">EN</button>
+<button id="motion" class="icon" type="button" aria-label="Pausar movimiento"></button>
+<a class="btn white" href="https://crm.pawwerapp.com/" rel="noreferrer"><span data-en="Log in">Iniciar sesión</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+<button id="menu" aria-label="Menú" data-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+</div></div></header>
+<noscript>Activa JavaScript para usar el diagnóstico. Enable JavaScript for the assessment.</noscript>
+<main id="top">
+<section class="hero">
+  <div class="tiles" aria-hidden="true">
+    <img class="create" src="/assets/cms-crear.webp" alt="">
+    <img class="gold" src="/assets/luxury.webp" alt="">
+    <img class="katie" src="/assets/katie-aprobada.webp" alt="">
+    <img class="watch" src="/assets/ugc.webp" alt="">
+    <img class="house" src="/assets/inmueble.webp" alt="">
+    <img class="chair" src="/assets/premium.webp" alt="">
+  </div>
+  <div class="intro">
+    <h1><span data-en="Create ads.">Crea anuncios.</span><span data-en="Get leads.">Atrae clientes.</span><em data-en="Close deals.">Cierra ventas.</em></h1>
+    <p data-en="Create content with AI, manage your campaigns and follow each conversation through to the sale in one CRM.">Crea contenido con IA, gestiona tus campañas y sigue cada conversación hasta la venta en un solo CRM.</p>
+    <a class="btn primary arrow" href="/quiz" data-route="/quiz" data-en="Get your free checkup">Haz el diagnóstico gratis</a>
+    <a href="#demo" class="demoLink" data-en="See an example">Ver un ejemplo</a>
+  </div>
+</section>
+<section class="channels"><p data-en="Your conversations in one place">Tus conversaciones en un solo lugar</p>
+<div><b>WhatsApp</b><b>Instagram</b><b>Facebook</b><b>TikTok</b></div></section>
+<section class="paper" id="how"><div class="wrap duo" id="demo">
+<div><small data-en="Interactive example">Ejemplo interactivo</small>
+<h2 data-en="From a question to an order.">De una pregunta a un pedido.</h2>
+<p data-en="Follow a restaurant inquiry. Try assigning the lead and drafting a reply without sending any messages.">Sigue una consulta para un restaurante. Prueba asignar el contacto y preparar una respuesta sin enviar mensajes.</p>
+<a href="/quiz?giro=restaurante" data-route="/quiz" data-giro="restaurante" class="textLink arrow" data-en="Check my business">Diagnosticar mi negocio</a></div>
+<div class="example"><video muted loop playsinline poster="/assets/gastronomia.webp" preload="none" aria-hidden="true"></video><div id="sample" aria-live="polite"></div></div>
+</div></section>
+<section class="wrap room" id="inside">
+<small>PAWWER Studio</small><h2 data-en="One idea. Three steps.">Una idea. Tres pasos.</h2>
+<div class="grid">
+<article><img loading="lazy" src="/assets/cms-crear.webp" alt=""><h3 data-en="Create your post">Crea tu publicación</h3><p data-en="Turn a product photo into an image or video. Adapt the caption to each channel.">Convierte la foto de tu producto en una imagen o un video. Adapta el texto para cada canal.</p>
+<button id="creativeLang" class="textLink"></button><p id="creativeCopy" aria-live="polite"></p></article>
+<article><img loading="lazy" src="/assets/autos-01.webp" alt=""><h3 data-en="Launch a campaign">Lanza una campaña</h3><p data-en="Choose your creative and audience. Assign new leads to an advisor before the campaign starts.">Elige el anuncio y el público. Define quién atenderá las consultas antes de lanzar la campaña.</p></article>
+<article><img loading="lazy" src="/assets/katie-equipo.webp" alt=""><h3 data-en="Keep track of every lead">Retoma cada conversación</h3><p data-en="See the conversation history, schedule a follow-up and keep your team on the same page.">Consulta el historial, programa el seguimiento y comparte el próximo paso con tu equipo.</p></article>
+</div></section>
+<section class="paper" id="pawrtner"><div class="wrap duo">
+<div><small>PAWrtner</small><h2 data-en="Pick your assistant.">Elige a tu asistente.</h2><div class="partners" id="partners"></div><p id="partnerTagline" aria-live="polite"></p></div>
+<img id="partnerMascot" loading="lazy" src="/assets/executive-wolf.png" alt="PAWrtner"></div></section>
+<section class="wrap room" id="plans"><small>PAWWER CRM</small><h2 data-en="Plans for your team.">Planes para tu equipo.</h2>
+<div id="prices" class="grid"></div><p class="fine" id="terms"></p></section>
+<section id="questions" class="wrap room"><small>PAWWER</small>
+<h2 data-en="Frequently asked questions">Preguntas frecuentes</h2>
+<div id="faq"></div><a class="btn primary arrow" href="/quiz" data-route="/quiz" data-en="Get your free checkup">Haz el diagnóstico gratis</a></section>
+</main>
+<footer class="wrap"><span>© PAWWER</span><a data-legal="privacidad" href="https://www.pawwerapp.com/privacidad" target="_blank" rel="noreferrer" data-en="Privacy">Privacidad</a><a data-legal="terminos" target="_blank" rel="noreferrer" href="https://www.pawwerapp.com/terminos" data-en="Terms">Términos</a><button data-en="Cookie settings" id="privacy">Preferencias de cookies</button></footer>
+<dialog id="consent"><form method="dialog">
+<h2 data-en="Your privacy">Tu privacidad</h2>
+<p data-en="Optional advertising cookies help measure ad performance. You can use the checkup without them.">Las cookies publicitarias opcionales ayudan a medir los anuncios. Puedes hacer el diagnóstico sin ellas.</p>
+<p id="previewNotice" data-en="This preview does not send events to Meta.">Esta vista previa no envía eventos a Meta.</p>
+<div class="actions"><button value="rejected" class="btn white" data-en="Reject">Rechazar</button><button value="granted" class="btn white" data-en="Accept">Aceptar</button></div>
+</form></dialog>
+</body></html>

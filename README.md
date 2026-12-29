@@ -1,26 +1,30 @@
-# getpawwer.app
+# PAWWER · Diagnóstico de ventas
 
-Standalone acquisition landing for PAWWER. This directory is intentionally independent from the CRM repository and its production landing.
+Sitio independiente de adquisición `sanzphotovideo-source/get_pawwerapp`. Revisión sobre `5b70939` exclusivamente en Preview. No publicar esta rama en producción sin cerrar los bloqueos de la [guía operativa](docs/campana-pyme.md).
 
-## Run locally
+## Cómo probar
 
-```sh
-npm run dev
-```
+Con Node 22 o 24, ejecuta `npm run dev`. Abre [la portada local](http://127.0.0.1:4173/), [Carnitas](http://127.0.0.1:4173/quiz?utm_source=meta&utm_medium=paidsocial&utm_campaign=PERF-PYME-MEX&utm_term=MX-25-54-AMPLIO&utm_content=CARNITAS-01&giro=restaurante) o [Funeraria](http://127.0.0.1:4173/quiz?utm_source=meta&utm_medium=paidsocial&utm_campaign=PERF-PYME-MEX&utm_term=MX-25-54-AMPLIO&utm_content=FUNERARIA-01&giro=funeraria).
 
-Then open `http://localhost:4173`.
+- La raíz consulta el país en Vercel. MX abre español, el resto inglés. Sin país usa el navegador. El idioma explícito o manual gana en la portada. Las campañas en /quiz empiezan en español salvo `?lang=en`. No hay redirección por país. Se conservó la redirección preexistente del dominio alternativo escrito `getpaweer.app`.
+- Elige el giro preseleccionado o cámbialo. Hay 14 bloques contando la bienvenida. Las selecciones simples avanzan solas. Las señales y la auditoría permiten varias opciones. El historial del navegador recuerda las elecciones cerradas de ese recorrido para volver o recargar. El resultado se puede imprimir o guardar en PDF antes del registro.
+- La simulación acepta solo correos de ejemplo en example.com y números 55000000XX. Conserva los datos de ejemplo y marca el consentimiento para procesar el ejercicio. El correo promocional y el WhatsApp promocional son opcionales e independientes. No introduzcas datos de clientes. El registro y la selección de proveedor son un simulador propio. No existe transacción, alta de Auth ni envío externo.
+- `node --test tests/*.test.mjs` prueba reglas y API aislada. Para la regresión de navegador instala Playwright en un entorno de desarrollo separado con Chrome y ejecuta `node tests/funnel.cjs http://127.0.0.1:4173 ../evidencia` con el servidor iniciado y el módulo resoluble. Bloquea escrituras fuera del simulador. El recorrido automático mide navegación y carga en ese entorno. Para prometer una duración hace falta cronometrar a usuarios reales.
 
-## Funnel
+## Fuentes y límites
 
-- Interactive demo: captures the visitor's attention and shows a lead moving into an organized next step.
-- Trial CTA: continues to `https://crm.pawwerapp.com` and preserves UTM values and supported click IDs.
-- Meta Pixel: loads only after a visitor accepts advertising cookies. Set `META_PIXEL_ID` in the deployment environment.
-- Conversions API: the CRM's verified Dodo webhook is the source of truth for trial and payment events. Store its token only as a server secret in the CRM deployment; never in this static site.
+Se reutilizaron recursos autorizados de la landing oficial `apptimgo-ux/pawwer-landing@86e949e`, la marca blanca y Bricolage Grotesque con licencia OFL. La portada y el diagnóstico tienen versión en español e inglés. Sin imágenes generadas, reseñas, estadísticas de ventas ni testimonios artificiales.
 
-The landing sends browser events for `PageView`, `ViewContent`, and `InitiateCheckout`. The CRM sends server events for a confirmed `StartTrial` and subscription `Purchase`. The page does not put a Conversions API secret in its client code.
+El catálogo acotado de `model.js` se verificó contra `app/site-content.ts` y `content/settings.json` de esa landing y `src/lib/planes.config.js` del CRM `e33eebad`. Usamos Esencial (starter, 3 lugares, US$99), Escala (pro, 25, US$349) y Empresarial (enterprise, 50, US$1,999) mensuales antes de impuestos. Más de 50 requiere cotización. El selector separa 2–3 de 4–5 y 26–50 de más de 50. Crecimiento es una oferta aparte de Summit. La guía de 30 días es editorial, no concede funciones del agente de marketing. Ninguna respuesta al quiz activa Autopilot o reserva asientos.
 
-## Deployment
+El CRM decide el total, moneda, métodos, impuestos y elegibilidad de la prueba recurrente de 7 días con tarjeta. Revisar flags y cuenta nueva sin prueba, beta o suscripción anterior y promociones incompatibles. Si no aplica, se cobra al confirmar. La cancelación antes del término evita el primer cargo. Consultar [términos](https://www.pawwerapp.com/terminos), [reembolsos](https://www.pawwerapp.com/reembolsos) y [privacidad](https://www.pawwerapp.com/privacidad). No hay oferta especial por campaña.
 
-Connect this repository as a new, independent Vercel project. Assign `getpawwer.app` there. Do not import the existing Pawwer landing project.
+## Aislamiento y salida a producción pendiente
 
-The site is static and runs on Node's built-in HTTP server for local preview. For Vercel, the static files can be served from the project root; `vercel.json` maps the domain's root to `index.html`.
+`api/sandbox.js` responde solo en Preview o localhost. Comprueba origen, límites, señuelo, consentimiento, enums, etiquetas, plan, orden y duplicación. Conserva temporalmente referencias firmadas y huellas de solicitudes en memoria por instancia. Los comprobantes vencen en 15 minutos o al cambiar de instancia. Si sucede, volver al registro de ejemplo. Los identificadores y datos del formulario no van en el historial ni la URL. Nunca se pasa un token de quiz por `ref`, reservado al programa de referidos. Las cinco UTM válidas viajan juntas, sin mezclar visitas. Los click IDs solo pueden ir al destino oficial con consentimiento publicitario. El consentimiento del canal comercial es independiente.
+
+Para activar captura real se necesita otra autorización. Construir un receptor exclusivo de servidor, con límites compartidos, protección antibot, identidad de negocio PAWWER fija desde configuración del servidor, validación y recálculo, deduplicación transaccional, permisos y retención. Crear contacto y evento una sola vez con respuestas, origen y consentimientos versionados. Reservar una referencia aleatoria de un solo uso con vencimiento vinculada al lead y al destino. Canjearla en el backend autorizado del CRM y retirarla antes de cargar seguimiento. El CRM actual admite plan, periodo y atribución, pero no ese canje. No compartir claves ni habilitar el simulador como backend verdadero.
+
+En Preview no se cargan Pixel ni analítica. La configuración solo permite el dataset esperado en producción para el host canónico con consentimiento. El clic en el diagnóstico no es un inicio de checkout. En producción se preparó el enlace al plan mensual y el evento de intención al elegirlo. Los eventos de registro, prueba y primer pago exigen una confirmación del CRM. En la revisión estática no se encontró una llamada activa al emisor de conversiones desde los webhooks actuales. Reconciliar primero antes de integrar, sin duplicar eventos. La guía de campaña incluye la matriz de medición y las secuencias sin activar.
+
+**Bloqueo de dominio**. El 29 de diciembre se observó `misconfigured` en Vercel y NXDOMAIN al consultar `getpawwer.app`. El dominio alternativo escrito con otra letra resuelve y redirige a la landing oficial. No dirigir anuncios a esos enlaces antes de comprobar DNS, HTTPS, acceso a /quiz y UTM desde México. No se modificaron dominios ni campañas. La búsqueda de PAWWER en el selector disponible de Meta no encontró la cuenta. Falta validar los anuncios y sus parámetros en el negocio correcto.
